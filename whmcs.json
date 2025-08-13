@@ -1,0 +1,23 @@
+{
+  "schema": "2.0",
+  "type": "whmcs-registrars",
+  "name": "nicenic",
+  "license": "proprietary",
+  "category": "domains",
+  "description": {
+    "name": "NiceNIC",
+    "tagline": "A China based popular domains wholesale provider."
+  },
+  "logo": {
+    "filename": "logo.gif"
+  },
+  "support": {
+    "homepage": "https:\/\/nicenic.net\/"
+  },
+  "authors": [
+    {
+      "name": "WHMCS",
+      "homepage": "https:\/\/www.whmcs.com\/"
+    }
+  ]
+}
