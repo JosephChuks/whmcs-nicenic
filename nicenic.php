@@ -16,6 +16,9 @@ if (!defined("WHMCS")) {
 	die("This file cannot be accessed directly");
 }
 
+use WHMCS\Domain\Registrar\Domain;
+use WHMCS\Carbon;
+
 function nicenic_getConfigArray()
 {
 	return array(
@@ -96,15 +99,11 @@ function nicenic_GetDomainInformation($params)
 		}
 	}
 
-	return [
-		'success' => true,
-		'domain' => $domain,
-		'registrationdate' => $data['created_date'] ?? '',
-		'expirydate' => $data['expired_date'] ?? '',
-		'status' => $data['status'] ?? 'Active',
-		'nameservers' => $nameservers,
-		'registrarlock' => $data['locked'] ?? false
-	];
+    return (new Domain)
+        ->setDomain($params['domain'])
+        ->setNameservers($nameservers)
+        ->setRegistrationStatus(Domain::STATUS_ACTIVE)
+        ->setExpiryDate(Carbon::createFromFormat('Y-m-d', $data['expired_date']));
 }
 
 function nicenic_GetContactDetails($params)
